@@ -18,7 +18,9 @@ public class ColorPicker extends JDialog {
         this.selectedColor = initial;
         BufferedImage loaded;
         try {
-            loaded = ImageIO.read(new File("src/wheel.png"));
+            // from the jar/classpath first, then from src/ when run from the repo root
+            java.net.URL res = ColorPicker.class.getResource("/wheel.png");
+            loaded = res != null ? ImageIO.read(res) : ImageIO.read(new File("src/wheel.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

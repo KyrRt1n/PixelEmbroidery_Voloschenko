@@ -52,11 +52,12 @@ public class Main extends JFrame {
         GridPanel gridPanel = new GridPanel(grid);
 
         try {
+            java.net.URL res = Main.class.getResource("/StandardEmbroidery.png");
             File file = new File("src/StandardEmbroidery.png");
-            if (file.exists()) {
-                BufferedImage startImg = ImageIO.read(file);
-                grid.importFromImg(startImg);
-            }
+            BufferedImage startImg = null;
+            if (res != null) startImg = ImageIO.read(res);
+            else if (file.exists()) startImg = ImageIO.read(file);
+            if (startImg != null) grid.importFromImg(startImg);
         } catch (IOException e) {
             System.out.println("Start image not found, opening empty grid");
         }

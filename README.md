@@ -23,7 +23,11 @@ Made as the summer practice project in the 1st year at Kyiv-Mohyla Academy (NaUK
   <img src="docs/color-picker.png" alt="Color picker dialog" width="260">
 </p>
 
-## Run
+## Download
+
+Windows build is in [Releases](https://github.com/KyrRt1n/PixelEmbroidery_Voloschenko/releases/latest): download the zip, unpack it and run `Pixel Embroidery.exe`. Java is bundled, nothing else to install.
+
+## Run from source
 
 Requires a JDK (any recent version). Run from the repository root, because images are loaded from `src/`:
 
